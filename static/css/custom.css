@@ -455,3 +455,10 @@ img, video, svg { max-width: 100%; height: auto; }
 .ex-body q { display: block; margin-top: 0.3rem; font-style: italic; }
 .ex-body .ok { color: #1f7a33; }
 .ex-body .bad { color: #b42318; }
+
+/* StopCube frame strip */
+.stop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: 1rem; }
+.stop-grid figure { margin: 0; text-align: center; }
+.stop-grid .figure-img { width: 100%; border-radius: 6px; }
+.stop-grid figcaption { font-size: .8rem; color: var(--muted, #666); margin-top: .25rem; }
+@media (max-width: 600px) { .stop-grid { grid-template-columns: repeat(2, 1fr); } }

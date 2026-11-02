@@ -6,7 +6,7 @@
 
   <!-- Primary Meta Tags -->
   <meta name="title" content="How Hard Are Current Robot Memory Benchmarks for Agentic Harnesses?">
-  <meta name="description" content="A frozen, stateless agentic harness evaluated on 940 new benchmark instances: past camera frames add 14–16 points on RoboMME, while an agent-written event log reaches 95/100 on RMBench.">
+  <meta name="description" content="A minimalist memory harness lets a VLM planner reread simple text and image records: with GPT-6 Astra it solves 91.9% of new RoboMME instances and 95% on RMBench, suggesting current robot memory benchmarks pose a limited challenge to strong agents.">
   <meta name="keywords" content="robot memory, benchmark, agentic robots, RoboMME, RMBench, multimodal LLM, GPT-6 Astra, Claude Opus 5.5, manipulation">
   <meta name="author" content="Feiyang Wu, Weirui Ye, Haonan Chen, Haoyu Chen, Jiayu Zhou, Yandong Ji, Yuejiang Liu, Yilun Du">
   <meta name="robots" content="index, follow">
@@ -15,14 +15,14 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="How Hard Are Current Robot Memory Benchmarks for Agentic Harnesses?">
-  <meta property="og:description" content="Which history matters for robot memory benchmarks? On new instances, past frames add 14–16 points on RoboMME (GPT-6 Astra: 91.9%); on RMBench an agent-written event log reaches 95/100.">
+  <meta property="og:description" content="A minimalist memory harness with simple text and image records solves most evaluated tasks on RoboMME (91.9%) and RMBench (95%) on new instances, without a learned memory module.">
   <!-- TODO: set og:url / og:image once the page is deployed -->
   <meta property="og:image" content="static/images/harness.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How Hard Are Current Robot Memory Benchmarks for Agentic Harnesses?">
-  <meta name="twitter:description" content="Rethinking robot memory benchmarks with agentic harnesses.">
+  <meta name="twitter:description" content="A minimalist memory harness with simple text and image records solves most evaluated tasks on RoboMME (91.9%) and RMBench (95%) on new instances, without a learned memory module.">
   <meta name="twitter:image" content="static/images/harness.png">
 
   <!-- Academic -->
@@ -51,7 +51,7 @@
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css?v=20261015">
-  <link rel="stylesheet" href="static/css/custom.css?v=20261023">
+  <link rel="stylesheet" href="static/css/custom.css?v=20261101">
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
@@ -101,10 +101,9 @@
 
             <div class="column has-text-centered">
               <div class="publication-links">
-                <!-- TODO: set href to the arXiv link (https://arxiv.org/abs/XXXX.XXXXX), add target="_blank" and remove aria-disabled -->
                 <span class="link-block">
-                  <a href="#" aria-disabled="true" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>Paper (coming soon)</span>
+                  <a href="static/pdfs/paper.pdf?v=20261101" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
                   </a>
                 </span>
                 <!-- TODO: replace with the code repository and remove aria-disabled -->
@@ -136,12 +135,12 @@
             <div class="lbl">RoboMME success of GPT-6 Astra with visual history (160 new test instances)</div>
           </div>
           <div class="stat">
-            <div class="num accent">+14–16</div>
-            <div class="lbl">points on RoboMME from adding past frames to the text action log</div>
+            <div class="num accent">95%</div>
+            <div class="lbl">RMBench success of GPT-6 Astra with an agent-written event log (100 new instances)</div>
           </div>
           <div class="stat">
-            <div class="num">95 / 97</div>
-            <div class="lbl">RMBench successes / 100: event log vs. + decision-time images</div>
+            <div class="num">+14–16</div>
+            <div class="lbl">points on RoboMME from adding past frames to the text action log</div>
           </div>
           <div class="stat">
             <div class="num">940</div>
@@ -150,13 +149,13 @@
         </div>
 
         <div class="tldr">
-          <strong>TL;DR.</strong> Strong multimodal models can solve robot memory benchmarks when a harness supplies past information, but
-          high success alone does not show <strong>which history matters</strong>. We wrap a frontier LLM in a harness that
+          <strong>TL;DR.</strong> How challenging are current robot memory benchmarks once a strong VLM agent can simply
+          <strong>reread explicit records of its past</strong>? Our <strong>minimalist memory harness</strong> has no learned memory module: it
           <strong>bypasses the model's native memory</strong> (every decision is a separate, stateless API call) and <strong>lets it call only
-          high-level skills</strong>, executed by a controller an LLM coding agent built. After developing on instances 0–9, we
-          <strong>freeze everything</strong> and evaluate 940 new episodes. On RoboMME, past camera frames add 14–16 points because the action
-          log omits visual facts; on RMBench, an agent-written event log already reaches 95/100. The full log fits in every prompt, so these
-          benchmarks do not yet test memory selection or compression.
+          high-level skills</strong>. After freezing the harness, task guidance and skills, GPT-6 Astra solves <strong>91.9%</strong> of new RoboMME
+          instances with past execution frames and <strong>95%</strong> of RMBench instances with an event log. Under fixed task guidance, these
+          benchmarks pose a limited challenge; future benchmarks should test how agents <strong>retain and retrieve experience when the full
+          history no longer fits in context</strong>.
         </div>
 
       </div>
@@ -169,16 +168,16 @@
       <h2 class="title is-3 has-text-centered">Abstract</h2>
       <div class="content has-text-justified">
             <p>
-              Strong multimodal models can solve robot memory benchmarks when a harness supplies past information, but high success alone
-              does not show which history matters. We compare explicit memory inputs to stateless planner calls. The model receives prior
-              information only in the prompt, and a controller developed separately by an LLM coding agent executes the selected skill.
-              After development on indices 0–9, we freeze prompts, task notes, skills, memory construction, and budgets, then evaluate 940
-              episodes on new instances of the same task families. On 160 RoboMME instances, past execution frames improve GPT-6 Astra from
-              76.3% to 91.9% and Claude Opus 5.5 from 69.4% to 83.8%. On RMBench, an event log with agent-written observations gives 95/100
-              successes, and the log plus decision-time images 97/100; on the 97 scene-matched instances, 93 and 94. These results support
-              high performance under a frozen, task-guided harness on new instances, with substantial benefits from control-history images on
-              RoboMME and a small observed benefit from images beyond RMBench's event log. At this scale, the full text log fits in every
-              prompt; the experiments do not test memory selection, compression, or retrieval beyond context capacity.
+              Robot memory research has developed policies with dedicated mechanisms for storing observations and learning representations of
+              history. Recent progress in vision-language agents offers a simpler alternative: a planner can consult explicit records of past
+              observations and actions. We study how challenging current robot memory benchmarks remain under this approach. Our minimalist
+              memory harness supplies a VLM planner with text logs and historical images, without an additional learned memory module. At each
+              decision, it builds a fresh prompt from the task instruction, current image, and permitted history; a fixed controller executes the
+              selected skill. Full text logs fit within the context window, and history channels can be removed while keeping the planner and
+              executor fixed. We freeze the harness, task guidance, and skills before evaluating new instances of familiar tasks. With GPT-6
+              Astra, the harness achieves 91.9% success on RoboMME with past execution frames and 95% on RMBench with an event log. These
+              results suggest that simple external records already enable strong VLM agents to solve most evaluated tasks under fixed task
+              guidance.
             </p>
       </div>
     </div>
@@ -188,7 +187,7 @@
   <section class="section hero is-light" id="method">
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Two Deliberate Restrictions</h2>
-      <p class="section-lead">We use the harness as a diagnostic instrument, not as a method to maximize success.</p>
+      <p class="section-lead">A minimalist memory harness: explicit records, no learned memory module.</p>
       <div class="prose">
         <p>
           <b>We bypass the model's native memory.</b> The model keeps no chat session: every decision is a separate, stateless API call, and the
@@ -340,7 +339,7 @@
 
       <details class="more">
         <summary>RMBench harness and per-task results</summary>
-        <img class="figure-img" src="static/images/harness_rmbench.png?v=20261020" alt="Diagram of one decision of the harness on RMBench" loading="lazy">
+        <img class="figure-img" src="static/images/harness_rmbench.png?v=20261101" alt="Diagram of one decision of the harness on RMBench" loading="lazy">
         <p class="caption">RMBench has no skill library: the model outputs a skill and a pixel, and agent-built skills ground it with SAM2 + depth and plan with CuRobo, without simulator state.</p>
       <div class="table-wrap">
         <table class="tbl">
@@ -372,9 +371,9 @@
       <h2 class="title is-3 has-text-centered">Finding 3: On RoboMME, Adding Visual History Is Worth 14–16 Points</h2>
       <div class="example-grid">
         <figure>
-          <div class="ex-head">With visual history: decision 1</div>
+          <div class="ex-head">(a) Action log + control frames: decision 1</div>
           <img class="figure-img" src="static/images/bu_history_cue.png" alt="ButtonUnmask: an earlier frame in the visual history shows the red cube on the left">
-          <figcaption>(a) Earlier cue retained in history</figcaption>
+          <figcaption>Earlier cue visible in history</figcaption>
           <div class="ex-body">
             <b>Selected: left container <span class="ok">(success)</span></b><br>
             <code>choice=b, point=[97,87]</code><br>
@@ -382,9 +381,9 @@
           </div>
         </figure>
         <figure>
-          <div class="ex-head">Action log only: decision 3</div>
+          <div class="ex-head">(b) Action log only: decision 3</div>
           <img class="figure-img" src="static/images/bu_action_only.png" alt="ButtonUnmask: the current frame shows three identical containers">
-          <figcaption>(b) Current observation: cue hidden</figcaption>
+          <figcaption>Current observation: cue hidden</figcaption>
           <div class="ex-body">
             <b>Selected: center container <span class="bad">(failure)</span></b><br>
             <code>choice=b, point=[102,135]</code><br>
@@ -432,20 +431,57 @@
     </div>
   </section>
 
-  <!-- ================= Implications ================= -->
-  <section class="section hero is-light" id="implications">
+  <!-- ================= Diagnostics (development episodes) ================= -->
+  <section class="section hero is-light" id="diagnostics">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">What These Scores Do and Don't Show</h2>
+      <h2 class="title is-3 has-text-centered">Diagnostic Checks on Development Episodes</h2>
+      <p class="section-lead">These checks use development episodes 0–9, not the new instances above, and are not pooled with the main results.</p>
+      <div class="stop-grid">
+        <figure><img class="figure-img" src="static/images/stopcube_f32.png" alt="StopCube frame 32" loading="lazy"><figcaption>(a) Frame 32: first visit</figcaption></figure>
+        <figure><img class="figure-img" src="static/images/stopcube_f70.png" alt="StopCube frame 70" loading="lazy"><figcaption>(b) Frame 70: press chosen</figcaption></figure>
+        <figure><img class="figure-img" src="static/images/stopcube_f89.png" alt="StopCube frame 89" loading="lazy"><figcaption>(c) Frame 89: second visit</figcaption></figure>
+        <figure><img class="figure-img" src="static/images/stopcube_f94.png" alt="StopCube frame 94" loading="lazy"><figcaption>(d) Frame 94: button pressed</figcaption></figure>
+      </div>
+      <p class="caption has-text-centered"><b>Correct counting does not guarantee timely execution.</b> In <code>StopCube</code>, development episode 3,
+        GPT-6 Astra observes the first visit (a) and chooses to press during the second approach (b). The cube reaches the target while the
+        gripper is descending (c) and passes it before button contact (d). Opus makes the same decision and fails in the same way.</p>
+      <div class="prose" style="margin-top:1rem">
+        <p>
+          <b>Correct recall can still fail at execution.</b> Both models count the earlier visit correctly, but the press skill takes about 25
+          control steps, so the cube passes the target before contact. The failure follows a correct count; it need not indicate forgetting.
+        </p>
+        <p>
+          <b>Task guidance has uneven effects.</b> Removing task-specific strategy and memory advice, while keeping visual history and generic
+          guidance, leaves 146/160 successes for GPT-6 Astra and 140/160 for Opus. Yet GPT-6 Astra's <code>VideoRepick</code> falls from 10/10 to
+          4/10: aggregate robustness can hide dependence on task-specific advice.
+        </p>
+        <p>
+          <b>High success is not exclusive to the agent-built executor.</b> With visual history, RoboMME's oracle executor and the agent-built
+          executor give 152 vs. 153 successes for GPT-6 Astra and 142 vs. 142 for Opus, out of 160 each.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Implications ================= -->
+  <section class="section" id="implications">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Conclusion: Benchmarks Should Challenge Agents</h2>
       <div class="prose">
+        <p>
+          <b>Simple text and image records already enable strong VLM agents to solve most evaluated tasks</b> on RoboMME and RMBench under fixed
+          task guidance, without an additional learned memory module. These benchmarks therefore pose a limited challenge to agentic systems
+          with simple external memory, which motivates more demanding robot memory benchmarks.
+        </p>
         <p>
           <b>Memory evaluations should specify what records contain, not just whether they are text or images.</b> RoboMME's action log omits
           observations, so past frames help; RMBench's event log already stores agent-written visual facts, so images add little. The different
           logs and sampling rules prevent a controlled cross-benchmark comparison of text versus visual memory.
         </p>
         <p>
-          These results concern a frozen, task-guided harness on new instances of familiar tasks, not an isolated measure of the model's memory
-          capability. At the evaluated scale the full text log fits in every prompt, so the experiments do not test how systems select,
-          compress and retrieve memory once history exceeds context capacity. Questions that longer benchmarks could answer:
+          These results hold on new instances of familiar tasks after freezing the harness, but at the evaluated scale the full text log fits in
+          every prompt. Future robot memory benchmarks should test how agents <b>retain and retrieve useful experience when the full history can no
+          longer be supplied at every decision</b>. Questions such benchmarks could answer:
         </p>
       </div>
       <ol class="takeaways">
